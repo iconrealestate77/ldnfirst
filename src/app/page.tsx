@@ -1,3 +1,4 @@
+import crimeJson from "@/data/live-crime.json";
 import {
   scorecard,
   attention,
@@ -9,8 +10,70 @@ import {
 // Working title only. The public brand name is still to be decided.
 const SITE_NAME = "London Index";
 
+type Indicator = {
+  id: string;
+  label: string;
+  series: number[];
+  last12: number;
+  prev12: number;
+  change_pct: number | null;
+  direction: "improving" | "worsening" | "stable" | "unknown";
+};
+
+type CrimeData = {
+  source: {
+    name: string;
+    dataset: string;
+    dataset_page: string;
+    file: string;
+    licence: string;
+    retrieved_utc: string;
+  };
+  first_month: string;
+  latest_month: string;
+  months: string[];
+  stable_band_pct: number;
+  indicators: Indicator[];
+};
+
+const crime = crimeJson as unknown as CrimeData;
+
+const BLUE = "#5b86ff";
+const RED = "var(--red-bright)";
+const SILVER = "var(--silver)";
+
+const indicatorNotes: Record<string, string> = {
+  robbery: "Theft using force or the threat of force, from people or businesses.",
+  theft_person: "Includes pickpocketing and snatch theft.",
+  burglary_residential: "Break-ins at homes and buildings in their grounds.",
+  weapons:
+    "Mostly recorded when police find a weapon, so a rise can reflect more police activity rather than more weapons.",
+  violence:
+    "A broad category that includes harassment and violence without injury.",
+  violence_injury: "A narrower measure of violence that causes harm.",
+  vehicle: "Thefts of and from vehicles, and interfering with vehicles.",
+};
+
 function formatScore(score: number) {
   return (score > 0 ? "+" : "−") + Math.abs(score).toFixed(2);
+}
+
+function formatPct(value: number | null) {
+  if (value === null) return "n/a";
+  return (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(1) + "%";
+}
+
+function formatCount(value: number) {
+  return value.toLocaleString("en-GB");
+}
+
+function monthName(ym: string, style: "long" | "short") {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleString("en-GB", {
+    month: style,
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 function sentimentLabel(score: number) {
@@ -23,6 +86,19 @@ function labelColour(score: number) {
   if (score <= -0.15) return "text-redbright";
   if (score >= 0.15) return "text-[#8fb0ff]";
   return "text-muted";
+}
+
+function directionColour(direction: Indicator["direction"]) {
+  if (direction === "improving") return BLUE;
+  if (direction === "worsening") return RED;
+  return SILVER;
+}
+
+function directionText(direction: Indicator["direction"]) {
+  if (direction === "improving") return "Improving";
+  if (direction === "worsening") return "Needs work";
+  if (direction === "stable") return "Stable";
+  return "Not enough data";
 }
 
 function UnionJack({ id, className }: { id: string; className?: string }) {
@@ -69,6 +145,17 @@ function SampleTag() {
   return <span className="sample-tag">Sample</span>;
 }
 
+function LiveTag() {
+  return (
+    <span
+      className="sample-tag"
+      style={{ borderColor: "rgba(91,134,255,0.6)", color: "#8fb0ff" }}
+    >
+      Live
+    </span>
+  );
+}
+
 function SentimentBar({ score }: { score: number }) {
   const half = Math.abs(score) * 50;
   const negative = score < 0;
@@ -80,9 +167,101 @@ function SentimentBar({ score }: { score: number }) {
         style={{
           width: half + "%",
           left: negative ? 50 - half + "%" : "50%",
-          background: negative ? "var(--red-bright)" : "#5b86ff",
+          background: negative ? "var(--red-bright)" : BLUE,
         }}
       />
+    </div>
+  );
+}
+
+function Sparkline({ values, colour }: { values: number[]; colour: string }) {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = max - min || 1;
+  const points = values
+    .map((v, i) => {
+      const x = (i / (values.length - 1)) * 120;
+      const y = 30 - ((v - min) / span) * 28;
+      return x.toFixed(1) + "," + y.toFixed(1);
+    })
+    .join(" ");
+  return (
+    <svg
+      viewBox="0 0 120 32"
+      preserveAspectRatio="none"
+      className="mt-4 h-10 w-full"
+      aria-hidden="true"
+    >
+      <polyline
+        points={points}
+        fill="none"
+        stroke={colour}
+        strokeWidth="1.6"
+        vectorEffect="non-scaling-stroke"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function IndicatorCard({ item }: { item: Indicator }) {
+  const colour = directionColour(item.direction);
+  const arrow =
+    item.change_pct === null ? "" : item.change_pct > 0 ? "▲" : item.change_pct < 0 ? "▼" : "■";
+  const note = indicatorNotes[item.id];
+  return (
+    <article className="card p-6">
+      <div className="flex items-start justify-between gap-3">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+          {item.label}
+        </p>
+        <span
+          className="font-mono text-[10px] uppercase tracking-[0.18em]"
+          style={{ color: colour }}
+        >
+          {directionText(item.direction)}
+        </span>
+      </div>
+      <p className="font-display mt-4 text-5xl" style={{ color: colour }}>
+        {arrow} {formatPct(item.change_pct)}
+      </p>
+      <p className="mt-2 text-sm text-muted">
+        {formatCount(item.last12)} recorded in the last 12 months, against{" "}
+        {formatCount(item.prev12)} in the 12 months before.
+      </p>
+      <Sparkline values={item.series} colour={colour} />
+      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+        24-month trend
+      </p>
+      {note ? <p className="mt-3 text-xs leading-relaxed text-muted">{note}</p> : null}
+    </article>
+  );
+}
+
+function Group({
+  title,
+  items,
+  colour,
+}: {
+  title: string;
+  items: Indicator[];
+  colour: string;
+}) {
+  if (items.length === 0) return null;
+  return (
+    <div>
+      <p
+        className="mb-4 font-mono text-xs uppercase tracking-[0.22em]"
+        style={{ color: colour }}
+      >
+        {title} · {items.length}
+      </p>
+      <div className="grid gap-4">
+        {items.map((i) => (
+          <IndicatorCard key={i.id} item={i} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -90,6 +269,23 @@ function SentimentBar({ score }: { score: number }) {
 export default function Home() {
   const headlinesAnalysed = sentimentTopics.reduce((sum, t) => sum + t.headlines, 0);
   const mostNegative = sentimentTopics.reduce((a, b) => (b.score < a.score ? b : a));
+
+  const total = crime.indicators.find((i) => i.id === "total");
+  const parts = crime.indicators.filter((i) => i.id !== "total");
+  const improving = parts.filter((i) => i.direction === "improving");
+  const worsening = parts.filter((i) => i.direction === "worsening");
+  const steady = parts.filter(
+    (i) => i.direction === "stable" || i.direction === "unknown",
+  );
+
+  const m = crime.months;
+  const recentStart = m[m.length - 12];
+  const prevStart = m[m.length - 24];
+  const prevEnd = m[m.length - 13];
+
+  const otherIndicators = scorecard.filter(
+    (s) => s.label !== "Street robbery" && s.label !== "Phone theft",
+  );
 
   return (
     <div className="min-h-screen">
@@ -104,6 +300,7 @@ export default function Home() {
           </span>
         </a>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+          <a href="#safety" className="hover:text-paper">Safety</a>
           <a href="#scorecard" className="hover:text-paper">Scorecard</a>
           <a href="#talking" className="hover:text-paper">Talking about</a>
           <a href="#sentiment" className="hover:text-paper">Sentiment</a>
@@ -115,7 +312,7 @@ export default function Home() {
       <main id="top" className="mx-auto max-w-6xl px-6 pb-24">
         <section className="rise grid items-center gap-6 pt-8 pb-12 lg:grid-cols-2 lg:pt-16">
           <div>
-            <span className="badge-glow">London · Live data preview</span>
+            <span className="badge-glow">London · Preview</span>
             <h1 className="font-display mt-8 text-5xl leading-[1.02] md:text-7xl">
               How is London{" "}
               <span className="text-redbright">really doing?</span>
@@ -126,8 +323,8 @@ export default function Home() {
               official figures. Every number will link to its source.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href="#scorecard" className="btn-glow">
-                Explore the scorecard <span aria-hidden="true">→</span>
+              <a href="#safety" className="btn-glow">
+                See what is improving <span aria-hidden="true">→</span>
               </a>
               <a href="#headlines" className="btn-ghost">
                 Latest headlines
@@ -184,14 +381,91 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="safety" className="py-14">
+          <SectionLabel number="02" text="Safety: what is improving, what needs work" />
+          <div className="mt-8 mb-4 flex items-end justify-between gap-4">
+            <h2 className="font-display text-4xl md:text-5xl">Crime in London</h2>
+            <LiveTag />
+          </div>
+          <p className="mb-8 max-w-3xl text-muted">
+            Latest 12 months ({monthName(recentStart, "short")} to{" "}
+            {monthName(crime.latest_month, "short")}) compared with the 12 months
+            before ({monthName(prevStart, "short")} to {monthName(prevEnd, "short")}).
+            Fewer recorded crimes counts as improving. A change of less than{" "}
+            {crime.stable_band_pct}% counts as stable.
+          </p>
+
+          {total ? (
+            <div className="card mb-8 grid gap-6 p-6 md:grid-cols-[1fr_auto] md:items-center">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                  {total.label}
+                </p>
+                <p className="mt-3 text-lg">
+                  {formatCount(total.last12)} crimes recorded in the last 12 months,
+                  against {formatCount(total.prev12)} in the 12 months before.
+                </p>
+              </div>
+              <p
+                className="font-display text-5xl"
+                style={{ color: directionColour(total.direction) }}
+              >
+                {total.change_pct !== null && total.change_pct > 0 ? "▲ " : "▼ "}
+                {formatPct(total.change_pct)}
+                <span className="ml-3 font-mono text-xs uppercase tracking-[0.18em]">
+                  {directionText(total.direction)}
+                </span>
+              </p>
+            </div>
+          ) : null}
+
+          <div className="grid gap-8 md:grid-cols-2">
+            <Group title="Getting better" items={improving} colour={BLUE} />
+            <Group title="Needs work" items={worsening} colour={RED} />
+          </div>
+          {steady.length > 0 ? (
+            <div className="mt-8">
+              <Group title="Holding steady" items={steady} colour={SILVER} />
+            </div>
+          ) : null}
+
+          <div className="card mt-8 p-6 text-sm leading-relaxed text-muted">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-silver">
+              Source and method
+            </p>
+            <p className="mt-3">
+              Data: {crime.source.name}, dataset “{crime.source.dataset}”, published
+              under the {crime.source.licence}. Collected{" "}
+              {crime.source.retrieved_utc.slice(0, 10)}.{" "}
+              <a
+                href={crime.source.dataset_page}
+                target="_blank"
+                rel="noreferrer"
+                className="text-silver underline"
+              >
+                View the source dataset
+              </a>
+              .
+            </p>
+            <p className="mt-3">
+              These are police-recorded crimes, so they reflect what is reported and
+              what police record, not every crime that happens. The Met changed its
+              recording system in February 2024, so comparisons across that date
+              need care. Figures cover the Met’s 32 borough units; the City of
+              London is policed separately and is not included. Rows labelled
+              “Aviation Policing” and “Unknown” are left out.
+            </p>
+          </div>
+        </section>
+
         <section id="scorecard" className="py-14">
-          <SectionLabel number="02" text="The scorecard" />
+          <SectionLabel number="03" text="More indicators" />
           <div className="mt-8 mb-8 flex items-end justify-between">
             <h2 className="font-display text-4xl md:text-5xl">The London scorecard</h2>
             <SampleTag />
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {scorecard.map((s) => (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {otherIndicators.map((s) => (
               <div key={s.label} className="card p-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
                   {s.label}
@@ -211,7 +485,7 @@ export default function Home() {
         </section>
 
         <section id="talking" className="py-14">
-          <SectionLabel number="03" text="What London is talking about" />
+          <SectionLabel number="04" text="What London is talking about" />
           <div className="mt-8 mb-8 flex items-end justify-between">
             <h2 className="font-display text-4xl md:text-5xl">What London is talking about</h2>
             <SampleTag />
@@ -239,7 +513,7 @@ export default function Home() {
         </section>
 
         <section id="sentiment" className="py-14">
-          <SectionLabel number="04" text="Sentiment" />
+          <SectionLabel number="05" text="Sentiment" />
           <div className="mt-8 mb-4 flex items-end justify-between">
             <h2 className="font-display text-4xl md:text-5xl">Average sentiment by topic</h2>
             <SampleTag />
@@ -269,7 +543,7 @@ export default function Home() {
         </section>
 
         <section id="headlines" className="py-14">
-          <SectionLabel number="05" text="News feed" />
+          <SectionLabel number="06" text="News feed" />
           <div className="mt-8 mb-8 flex items-end justify-between">
             <h2 className="font-display text-4xl md:text-5xl">Latest headlines</h2>
             <SampleTag />
@@ -296,7 +570,7 @@ export default function Home() {
         </section>
 
         <section id="good-news" className="py-14">
-          <SectionLabel number="06" text="Good news and progress" />
+          <SectionLabel number="07" text="Good news and progress" />
           <div className="mt-8 mb-8 flex items-end justify-between">
             <h2 className="font-display text-4xl md:text-5xl">Good news and progress</h2>
             <SampleTag />
@@ -317,8 +591,10 @@ export default function Home() {
 
       <footer className="border-t border-silver/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-muted md:flex-row md:justify-between">
-          <p>Built by Flsilabs. Data sources and methods will be published here.</p>
-          <p className="font-mono text-xs uppercase tracking-[0.18em]">Preview build · figures are placeholders</p>
+          <p>Built by Flsilabs. Data sources and methods are published beside each figure.</p>
+          <p className="font-mono text-xs uppercase tracking-[0.18em]">
+            Preview build · only sections marked Live use real data
+          </p>
         </div>
       </footer>
     </div>

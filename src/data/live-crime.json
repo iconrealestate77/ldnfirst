@@ -1,0 +1,1682 @@
+{
+  "source": {
+    "name": "Metropolitan Police Service via London Datastore",
+    "dataset": "MPS Recorded Crime: Geographic Breakdown",
+    "dataset_page": "https://data.london.gov.uk/dataset/mps-recorded-crime-geographic-breakdown-exy3m",
+    "file": "https://data.london.gov.uk/download/exy3m/3xb/MPS%20Borough%20Level%20Crime%20(most%20recent%2024%20months).csv",
+    "licence": "Open Government Licence v2",
+    "retrieved_utc": "2026-12-02T13:32:54+00:00"
+  },
+  "first_month": "2024-11",
+  "latest_month": "2026-10",
+  "months": [
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "stable_band_pct": 2.0,
+  "indicators": [
+    {
+      "id": "total",
+      "label": "Total recorded crime",
+      "lower_is_better": true,
+      "matched_categories": [
+        "ARSON AND CRIMINAL DAMAGE / ARSON",
+        "ARSON AND CRIMINAL DAMAGE / CRIMINAL DAMAGE",
+        "BURGLARY / BURGLARY - RESIDENTIAL",
+        "BURGLARY / BURGLARY BUSINESS AND COMMUNITY",
+        "BURGLARY / RES BURGLARY OF A HOME",
+        "BURGLARY / RES BURGLARY OF UNCONNECTED BUILDING",
+        "DRUG OFFENCES / POSSESSION OF DRUGS",
+        "DRUG OFFENCES / TRAFFICKING OF DRUGS",
+        "FRAUD AND FORGERY / FRAUD AND FORGERY",
+        "MISCELLANEOUS CRIMES AGAINST SOCIETY / MISC CRIMES AGAINST SOCIETY",
+        "NFIB FRAUD / NFIB",
+        "POSSESSION OF WEAPONS / POSSESSION OF WEAPONS",
+        "PUBLIC ORDER OFFENCES / OTHER OFFENCES PUBLIC ORDER",
+        "PUBLIC ORDER OFFENCES / PUBLIC FEAR, ALARM OR DISTRESS",
+        "PUBLIC ORDER OFFENCES / RACE OR RELIGIOUS AGG PUBLIC FEAR",
+        "PUBLIC ORDER OFFENCES / VIOLENT DISORDER",
+        "ROBBERY / ROBBERY OF BUSINESS PROPERTY",
+        "ROBBERY / ROBBERY OF PERSONAL PROPERTY",
+        "SEXUAL OFFENCES / OTHER SEXUAL OFFENCES",
+        "SEXUAL OFFENCES / RAPE",
+        "THEFT / BICYCLE THEFT",
+        "THEFT / OTHER THEFT",
+        "THEFT / SHOPLIFTING",
+        "THEFT / THEFT FROM THE PERSON",
+        "VEHICLE OFFENCES / AGGRAVATED VEHICLE TAKING",
+        "VEHICLE OFFENCES / INTERFERING WITH A MOTOR VEHICLE",
+        "VEHICLE OFFENCES / THEFT FROM A VEHICLE",
+        "VEHICLE OFFENCES / THEFT OR UNAUTH TAKING OF A MOTOR VEH",
+        "VIOLENCE AGAINST THE PERSON / DEATH SERIOUS INJURY ILLEGAL DRIVING",
+        "VIOLENCE AGAINST THE PERSON / HOMICIDE",
+        "VIOLENCE AGAINST THE PERSON / STALKING AND HARASSMENT",
+        "VIOLENCE AGAINST THE PERSON / VIOLENCE WITH INJURY",
+        "VIOLENCE AGAINST THE PERSON / VIOLENCE WITHOUT INJURY"
+      ],
+      "series": [
+        81592,
+        77366,
+        74704,
+        69326,
+        76995,
+        74965,
+        79349,
+        78686,
+        82875,
+        77970,
+        74579,
+        77904,
+        76564,
+        73936,
+        71755,
+        67491,
+        75100,
+        73960,
+        78591,
+        79779,
+        83464,
+        78421,
+        76062,
+        77044
+      ],
+      "last12": 912167,
+      "prev12": 926311,
+      "change_pct": -1.5,
+      "direction": "stable",
+      "boroughs": {
+        "Barking and Dagenham": {
+          "last12": 20525,
+          "prev12": 20379,
+          "change_pct": 0.7
+        },
+        "Barnet": {
+          "last12": 29425,
+          "prev12": 28674,
+          "change_pct": 2.6
+        },
+        "Bexley": {
+          "last12": 16344,
+          "prev12": 16179,
+          "change_pct": 1.0
+        },
+        "Brent": {
+          "last12": 32651,
+          "prev12": 33277,
+          "change_pct": -1.9
+        },
+        "Bromley": {
+          "last12": 24153,
+          "prev12": 24464,
+          "change_pct": -1.3
+        },
+        "Camden": {
+          "last12": 38825,
+          "prev12": 42353,
+          "change_pct": -8.3
+        },
+        "Croydon": {
+          "last12": 34999,
+          "prev12": 34807,
+          "change_pct": 0.6
+        },
+        "Ealing": {
+          "last12": 33233,
+          "prev12": 32610,
+          "change_pct": 1.9
+        },
+        "Enfield": {
+          "last12": 29477,
+          "prev12": 29552,
+          "change_pct": -0.3
+        },
+        "Greenwich": {
+          "last12": 28541,
+          "prev12": 28397,
+          "change_pct": 0.5
+        },
+        "Hackney": {
+          "last12": 32813,
+          "prev12": 33389,
+          "change_pct": -1.7
+        },
+        "Hammersmith and Fulham": {
+          "last12": 21244,
+          "prev12": 21698,
+          "change_pct": -2.1
+        },
+        "Haringey": {
+          "last12": 27594,
+          "prev12": 29419,
+          "change_pct": -6.2
+        },
+        "Harrow": {
+          "last12": 17079,
+          "prev12": 16823,
+          "change_pct": 1.5
+        },
+        "Havering": {
+          "last12": 19898,
+          "prev12": 19563,
+          "change_pct": 1.7
+        },
+        "Hillingdon": {
+          "last12": 31305,
+          "prev12": 31127,
+          "change_pct": 0.6
+        },
+        "Hounslow": {
+          "last12": 26975,
+          "prev12": 27207,
+          "change_pct": -0.9
+        },
+        "Islington": {
+          "last12": 32538,
+          "prev12": 31704,
+          "change_pct": 2.6
+        },
+        "Kensington and Chelsea": {
+          "last12": 21351,
+          "prev12": 23269,
+          "change_pct": -8.2
+        },
+        "Kingston upon Thames": {
+          "last12": 12061,
+          "prev12": 11789,
+          "change_pct": 2.3
+        },
+        "Lambeth": {
+          "last12": 40085,
+          "prev12": 37909,
+          "change_pct": 5.7
+        },
+        "Lewisham": {
+          "last12": 31450,
+          "prev12": 29523,
+          "change_pct": 6.5
+        },
+        "Merton": {
+          "last12": 13405,
+          "prev12": 13682,
+          "change_pct": -2.0
+        },
+        "Newham": {
+          "last12": 42006,
+          "prev12": 41101,
+          "change_pct": 2.2
+        },
+        "Redbridge": {
+          "last12": 24930,
+          "prev12": 24465,
+          "change_pct": 1.9
+        },
+        "Richmond upon Thames": {
+          "last12": 11491,
+          "prev12": 12093,
+          "change_pct": -5.0
+        },
+        "Southwark": {
+          "last12": 42291,
+          "prev12": 40735,
+          "change_pct": 3.8
+        },
+        "Sutton": {
+          "last12": 13658,
+          "prev12": 13160,
+          "change_pct": 3.8
+        },
+        "Tower Hamlets": {
+          "last12": 38831,
+          "prev12": 36935,
+          "change_pct": 5.1
+        },
+        "Waltham Forest": {
+          "last12": 23217,
+          "prev12": 24186,
+          "change_pct": -4.0
+        },
+        "Wandsworth": {
+          "last12": 26897,
+          "prev12": 27316,
+          "change_pct": -1.5
+        },
+        "Westminster": {
+          "last12": 72875,
+          "prev12": 88526,
+          "change_pct": -17.7
+        }
+      }
+    },
+    {
+      "id": "robbery",
+      "label": "Robbery",
+      "lower_is_better": true,
+      "matched_categories": [
+        "ROBBERY / ROBBERY OF BUSINESS PROPERTY",
+        "ROBBERY / ROBBERY OF PERSONAL PROPERTY"
+      ],
+      "series": [
+        2946,
+        2786,
+        2618,
+        2485,
+        2645,
+        2675,
+        2857,
+        2827,
+        2910,
+        2779,
+        2607,
+        2678,
+        2788,
+        2602,
+        2521,
+        2375,
+        2734,
+        2644,
+        2828,
+        2840,
+        2799,
+        2537,
+        2359,
+        2303
+      ],
+      "last12": 31330,
+      "prev12": 32813,
+      "change_pct": -4.5,
+      "direction": "improving",
+      "boroughs": {
+        "Barking and Dagenham": {
+          "last12": 852,
+          "prev12": 906,
+          "change_pct": -6.0
+        },
+        "Barnet": {
+          "last12": 859,
+          "prev12": 715,
+          "change_pct": 20.1
+        },
+        "Bexley": {
+          "last12": 433,
+          "prev12": 350,
+          "change_pct": 23.7
+        },
+        "Brent": {
+          "last12": 1290,
+          "prev12": 1230,
+          "change_pct": 4.9
+        },
+        "Bromley": {
+          "last12": 634,
+          "prev12": 618,
+          "change_pct": 2.6
+        },
+        "Camden": {
+          "last12": 1447,
+          "prev12": 1577,
+          "change_pct": -8.2
+        },
+        "Croydon": {
+          "last12": 1000,
+          "prev12": 1146,
+          "change_pct": -12.7
+        },
+        "Ealing": {
+          "last12": 1032,
+          "prev12": 873,
+          "change_pct": 18.2
+        },
+        "Enfield": {
+          "last12": 992,
+          "prev12": 1074,
+          "change_pct": -7.6
+        },
+        "Greenwich": {
+          "last12": 996,
+          "prev12": 846,
+          "change_pct": 17.7
+        },
+        "Hackney": {
+          "last12": 1518,
+          "prev12": 1701,
+          "change_pct": -10.8
+        },
+        "Hammersmith and Fulham": {
+          "last12": 530,
+          "prev12": 641,
+          "change_pct": -17.3
+        },
+        "Haringey": {
+          "last12": 1155,
+          "prev12": 1367,
+          "change_pct": -15.5
+        },
+        "Harrow": {
+          "last12": 566,
+          "prev12": 588,
+          "change_pct": -3.7
+        },
+        "Havering": {
+          "last12": 562,
+          "prev12": 632,
+          "change_pct": -11.1
+        },
+        "Hillingdon": {
+          "last12": 707,
+          "prev12": 756,
+          "change_pct": -6.5
+        },
+        "Hounslow": {
+          "last12": 635,
+          "prev12": 662,
+          "change_pct": -4.1
+        },
+        "Islington": {
+          "last12": 1349,
+          "prev12": 1351,
+          "change_pct": -0.1
+        },
+        "Kensington and Chelsea": {
+          "last12": 486,
+          "prev12": 740,
+          "change_pct": -34.3
+        },
+        "Kingston upon Thames": {
+          "last12": 245,
+          "prev12": 238,
+          "change_pct": 2.9
+        },
+        "Lambeth": {
+          "last12": 1970,
+          "prev12": 1755,
+          "change_pct": 12.3
+        },
+        "Lewisham": {
+          "last12": 1138,
+          "prev12": 976,
+          "change_pct": 16.6
+        },
+        "Merton": {
+          "last12": 358,
+          "prev12": 368,
+          "change_pct": -2.7
+        },
+        "Newham": {
+          "last12": 1720,
+          "prev12": 1740,
+          "change_pct": -1.1
+        },
+        "Redbridge": {
+          "last12": 742,
+          "prev12": 866,
+          "change_pct": -14.3
+        },
+        "Richmond upon Thames": {
+          "last12": 263,
+          "prev12": 273,
+          "change_pct": -3.7
+        },
+        "Southwark": {
+          "last12": 2153,
+          "prev12": 1868,
+          "change_pct": 15.3
+        },
+        "Sutton": {
+          "last12": 307,
+          "prev12": 296,
+          "change_pct": 3.7
+        },
+        "Tower Hamlets": {
+          "last12": 1362,
+          "prev12": 1322,
+          "change_pct": 3.0
+        },
+        "Waltham Forest": {
+          "last12": 701,
+          "prev12": 884,
+          "change_pct": -20.7
+        },
+        "Wandsworth": {
+          "last12": 784,
+          "prev12": 831,
+          "change_pct": -5.7
+        },
+        "Westminster": {
+          "last12": 2544,
+          "prev12": 3623,
+          "change_pct": -29.8
+        }
+      }
+    },
+    {
+      "id": "theft_person",
+      "label": "Theft from the person",
+      "lower_is_better": true,
+      "matched_categories": [
+        "THEFT / THEFT FROM THE PERSON"
+      ],
+      "series": [
+        10415,
+        9954,
+        7843,
+        7971,
+        8582,
+        7578,
+        7108,
+        6999,
+        6869,
+        6221,
+        5846,
+        6275,
+        7607,
+        7253,
+        5955,
+        5736,
+        6135,
+        5846,
+        5635,
+        5586,
+        5493,
+        4717,
+        5019,
+        5435
+      ],
+      "last12": 70417,
+      "prev12": 91661,
+      "change_pct": -23.2,
+      "direction": "improving",
+      "boroughs": {
+        "Barking and Dagenham": {
+          "last12": 746,
+          "prev12": 766,
+          "change_pct": -2.6
+        },
+        "Barnet": {
+          "last12": 862,
+          "prev12": 1061,
+          "change_pct": -18.8
+        },
+        "Bexley": {
+          "last12": 245,
+          "prev12": 274,
+          "change_pct": -10.6
+        },
+        "Brent": {
+          "last12": 1726,
+          "prev12": 2353,
+          "change_pct": -26.6
+        },
+        "Bromley": {
+          "last12": 515,
+          "prev12": 658,
+          "change_pct": -21.7
+        },
+        "Camden": {
+          "last12": 5962,
+          "prev12": 8180,
+          "change_pct": -27.1
+        },
+        "Croydon": {
+          "last12": 765,
+          "prev12": 843,
+          "change_pct": -9.3
+        },
+        "Ealing": {
+          "last12": 1221,
+          "prev12": 1262,
+          "change_pct": -3.2
+        },
+        "Enfield": {
+          "last12": 1197,
+          "prev12": 1466,
+          "change_pct": -18.3
+        },
+        "Greenwich": {
+          "last12": 870,
+          "prev12": 987,
+          "change_pct": -11.9
+        },
+        "Hackney": {
+          "last12": 4037,
+          "prev12": 4562,
+          "change_pct": -11.5
+        },
+        "Hammersmith and Fulham": {
+          "last12": 829,
+          "prev12": 1170,
+          "change_pct": -29.1
+        },
+        "Haringey": {
+          "last12": 1760,
+          "prev12": 2636,
+          "change_pct": -33.2
+        },
+        "Harrow": {
+          "last12": 895,
+          "prev12": 1236,
+          "change_pct": -27.6
+        },
+        "Havering": {
+          "last12": 421,
+          "prev12": 453,
+          "change_pct": -7.1
+        },
+        "Hillingdon": {
+          "last12": 890,
+          "prev12": 1146,
+          "change_pct": -22.3
+        },
+        "Hounslow": {
+          "last12": 870,
+          "prev12": 1018,
+          "change_pct": -14.5
+        },
+        "Islington": {
+          "last12": 3509,
+          "prev12": 3955,
+          "change_pct": -11.3
+        },
+        "Kensington and Chelsea": {
+          "last12": 1664,
+          "prev12": 2425,
+          "change_pct": -31.4
+        },
+        "Kingston upon Thames": {
+          "last12": 382,
+          "prev12": 454,
+          "change_pct": -15.9
+        },
+        "Lambeth": {
+          "last12": 4900,
+          "prev12": 5290,
+          "change_pct": -7.4
+        },
+        "Lewisham": {
+          "last12": 1228,
+          "prev12": 1357,
+          "change_pct": -9.5
+        },
+        "Merton": {
+          "last12": 319,
+          "prev12": 352,
+          "change_pct": -9.4
+        },
+        "Newham": {
+          "last12": 3827,
+          "prev12": 4280,
+          "change_pct": -10.6
+        },
+        "Redbridge": {
+          "last12": 1109,
+          "prev12": 1326,
+          "change_pct": -16.4
+        },
+        "Richmond upon Thames": {
+          "last12": 250,
+          "prev12": 278,
+          "change_pct": -10.1
+        },
+        "Southwark": {
+          "last12": 7539,
+          "prev12": 6815,
+          "change_pct": 10.6
+        },
+        "Sutton": {
+          "last12": 228,
+          "prev12": 243,
+          "change_pct": -6.2
+        },
+        "Tower Hamlets": {
+          "last12": 2950,
+          "prev12": 2754,
+          "change_pct": 7.1
+        },
+        "Waltham Forest": {
+          "last12": 1168,
+          "prev12": 1653,
+          "change_pct": -29.3
+        },
+        "Wandsworth": {
+          "last12": 1186,
+          "prev12": 1571,
+          "change_pct": -24.5
+        },
+        "Westminster": {
+          "last12": 16347,
+          "prev12": 28837,
+          "change_pct": -43.3
+        }
+      }
+    },
+    {
+      "id": "burglary_residential",
+      "label": "Residential burglary",
+      "lower_is_better": true,
+      "matched_categories": [
+        "BURGLARY / RES BURGLARY OF A HOME",
+        "BURGLARY / RES BURGLARY OF UNCONNECTED BUILDING"
+      ],
+      "series": [
+        3232,
+        3405,
+        3199,
+        2663,
+        2706,
+        2334,
+        2402,
+        2370,
+        2568,
+        2720,
+        2691,
+        2853,
+        3114,
+        2966,
+        3109,
+        2833,
+        2723,
+        2470,
+        2414,
+        2494,
+        2790,
+        2692,
+        2655,
+        2980
+      ],
+      "last12": 33240,
+      "prev12": 33143,
+      "change_pct": 0.3,
+      "direction": "stable",
+      "boroughs": {
+        "Barking and Dagenham": {
+          "last12": 687,
+          "prev12": 638,
+          "change_pct": 7.7
+        },
+        "Barnet": {
+          "last12": 1812,
+          "prev12": 1729,
+          "change_pct": 4.8
+        },
+        "Bexley": {
+          "last12": 580,
+          "prev12": 504,
+          "change_pct": 15.1
+        },
+        "Brent": {
+          "last12": 1340,
+          "prev12": 1185,
+          "change_pct": 13.1
+        },
+        "Bromley": {
+          "last12": 881,
+          "prev12": 995,
+          "change_pct": -11.5
+        },
+        "Camden": {
+          "last12": 1164,
+          "prev12": 1200,
+          "change_pct": -3.0
+        },
+        "Croydon": {
+          "last12": 1240,
+          "prev12": 1317,
+          "change_pct": -5.8
+        },
+        "Ealing": {
+          "last12": 1423,
+          "prev12": 1210,
+          "change_pct": 17.6
+        },
+        "Enfield": {
+          "last12": 1522,
+          "prev12": 1383,
+          "change_pct": 10.1
+        },
+        "Greenwich": {
+          "last12": 1123,
+          "prev12": 1126,
+          "change_pct": -0.3
+        },
+        "Hackney": {
+          "last12": 1295,
+          "prev12": 1433,
+          "change_pct": -9.6
+        },
+        "Hammersmith and Fulham": {
+          "last12": 768,
+          "prev12": 857,
+          "change_pct": -10.4
+        },
+        "Haringey": {
+          "last12": 1015,
+          "prev12": 1153,
+          "change_pct": -12.0
+        },
+        "Harrow": {
+          "last12": 1012,
+          "prev12": 920,
+          "change_pct": 10.0
+        },
+        "Havering": {
+          "last12": 598,
+          "prev12": 636,
+          "change_pct": -6.0
+        },
+        "Hillingdon": {
+          "last12": 1025,
+          "prev12": 1002,
+          "change_pct": 2.3
+        },
+        "Hounslow": {
+          "last12": 1070,
+          "prev12": 938,
+          "change_pct": 14.1
+        },
+        "Islington": {
+          "last12": 1036,
+          "prev12": 1071,
+          "change_pct": -3.3
+        },
+        "Kensington and Chelsea": {
+          "last12": 831,
+          "prev12": 860,
+          "change_pct": -3.4
+        },
+        "Kingston upon Thames": {
+          "last12": 388,
+          "prev12": 476,
+          "change_pct": -18.5
+        },
+        "Lambeth": {
+          "last12": 1321,
+          "prev12": 1192,
+          "change_pct": 10.8
+        },
+        "Lewisham": {
+          "last12": 1216,
+          "prev12": 1239,
+          "change_pct": -1.9
+        },
+        "Merton": {
+          "last12": 563,
+          "prev12": 618,
+          "change_pct": -8.9
+        },
+        "Newham": {
+          "last12": 1085,
+          "prev12": 1044,
+          "change_pct": 3.9
+        },
+        "Redbridge": {
+          "last12": 771,
+          "prev12": 752,
+          "change_pct": 2.5
+        },
+        "Richmond upon Thames": {
+          "last12": 609,
+          "prev12": 704,
+          "change_pct": -13.5
+        },
+        "Southwark": {
+          "last12": 1640,
+          "prev12": 1646,
+          "change_pct": -0.4
+        },
+        "Sutton": {
+          "last12": 588,
+          "prev12": 681,
+          "change_pct": -13.7
+        },
+        "Tower Hamlets": {
+          "last12": 1475,
+          "prev12": 1441,
+          "change_pct": 2.4
+        },
+        "Waltham Forest": {
+          "last12": 814,
+          "prev12": 800,
+          "change_pct": 1.8
+        },
+        "Wandsworth": {
+          "last12": 1165,
+          "prev12": 1097,
+          "change_pct": 6.2
+        },
+        "Westminster": {
+          "last12": 1183,
+          "prev12": 1296,
+          "change_pct": -8.7
+        }
+      }
+    },
+    {
+      "id": "weapons",
+      "label": "Weapons possession",
+      "lower_is_better": true,
+      "matched_categories": [
+        "POSSESSION OF WEAPONS / POSSESSION OF WEAPONS"
+      ],
+      "series": [
+        468,
+        429,
+        443,
+        434,
+        558,
+        594,
+        577,
+        647,
+        660,
+        669,
+        566,
+        559,
+        605,
+        608,
+        614,
+        592,
+        639,
+        696,
+        754,
+        756,
+        709,
+        746,
+        563,
+        692
+      ],
+      "last12": 7974,
+      "prev12": 6604,
+      "change_pct": 20.7,
+      "direction": "worsening",
+      "boroughs": {
+        "Barking and Dagenham": {
+          "last12": 179,
+          "prev12": 162,
+          "change_pct": 10.5
+        },
+        "Barnet": {
+          "last12": 221,
+          "prev12": 180,
+          "change_pct": 22.8
+        },
+        "Bexley": {
+          "last12": 142,
+          "prev12": 121,
+          "change_pct": 17.4
+        },
+        "Brent": {
+          "last12": 364,
+          "prev12": 272,
+          "change_pct": 33.8
+        },
+        "Bromley": {
+          "last12": 189,
+          "prev12": 175,
+          "change_pct": 8.0
+        },
+        "Camden": {
+          "last12": 211,
+          "prev12": 169,
+          "change_pct": 24.9
+        },
+        "Croydon": {
+          "last12": 416,
+          "prev12": 291,
+          "change_pct": 43.0
+        },
+        "Ealing": {
+          "last12": 302,
+          "prev12": 228,
+          "change_pct": 32.5
+        },
+        "Enfield": {
+          "last12": 308,
+          "prev12": 251,
+          "change_pct": 22.7
+        },
+        "Greenwich": {
+          "last12": 282,
+          "prev12": 267,
+          "change_pct": 5.6
+        },
+        "Hackney": {
+          "last12": 298,
+          "prev12": 289,
+          "change_pct": 3.1
+        },
+        "Hammersmith and Fulham": {
+          "last12": 163,
+          "prev12": 167,
+          "change_pct": -2.4
+        },
+        "Haringey": {
+          "last12": 281,
+          "prev12": 275,
+          "change_pct": 2.2
+        },
+        "Harrow": {
+          "last12": 97,
+          "prev12": 113,
+          "change_pct": -14.2
+        },
+        "Havering": {
+          "last12": 193,
+          "prev12": 143,
+          "change_pct": 35.0
+        },
+        "Hillingdon": {
+          "last12": 251,
+          "prev12": 185,
+          "change_pct": 35.7
+        },
+        "Hounslow": {
+          "last12": 237,
+          "prev12": 169,
+          "change_pct": 40.2
+        },
+        "Islington": {
+          "last12": 282,
+          "prev12": 215,
+          "change_pct": 31.2
+        },
+        "Kensington and Chelsea": {
+          "last12": 124,
+          "prev12": 152,
+          "change_pct": -18.4
+        },
+        "Kingston upon Thames": {
+          "last12": 96,
+          "prev12": 86,
+          "change_pct": 11.6
+        },
+        "Lambeth": {
+          "last12": 435,
+          "prev12": 311,
+          "change_pct": 39.9
+        },
+        "Lewisham": {
+          "last12": 390,
+          "prev12": 340,
+          "change_pct": 14.7
+        },
+        "Merton": {
+          "last12": 113,
+          "prev12": 107,
+          "change_pct": 5.6
+        },
+        "Newham": {
+          "last12": 381,
+          "prev12": 301,
+          "change_pct": 26.6
+        },
+        "Redbridge": {
+          "last12": 188,
+          "prev12": 156,
+          "change_pct": 20.5
+        },
+        "Richmond upon Thames": {
+          "last12": 54,
+          "prev12": 52,
+          "change_pct": 3.8
+        },
+        "Southwark": {
+          "last12": 413,
+          "prev12": 321,
+          "change_pct": 28.7
+        },
+        "Sutton": {
+          "last12": 95,
+          "prev12": 95,
+          "change_pct": 0.0
+        },
+        "Tower Hamlets": {
+          "last12": 332,
+          "prev12": 287,
+          "change_pct": 15.7
+        },
+        "Waltham Forest": {
+          "last12": 220,
+          "prev12": 168,
+          "change_pct": 31.0
+        },
+        "Wandsworth": {
+          "last12": 245,
+          "prev12": 197,
+          "change_pct": 24.4
+        },
+        "Westminster": {
+          "last12": 472,
+          "prev12": 359,
+          "change_pct": 31.5
+        }
+      }
+    },
+    {
+      "id": "violence",
+      "label": "Violence against the person",
+      "lower_is_better": true,
+      "matched_categories": [
+        "VIOLENCE AGAINST THE PERSON / DEATH SERIOUS INJURY ILLEGAL DRIVING",
+        "VIOLENCE AGAINST THE PERSON / HOMICIDE",
+        "VIOLENCE AGAINST THE PERSON / STALKING AND HARASSMENT",
+        "VIOLENCE AGAINST THE PERSON / VIOLENCE WITH INJURY",
+        "VIOLENCE AGAINST THE PERSON / VIOLENCE WITHOUT INJURY"
+      ],
+      "series": [
+        19040,
+        19150,
+        18576,
+        17303,
+        20292,
+        19489,
+        20847,
+        21686,
+        22877,
+        20471,
+        19929,
+        21242,
+        20151,
+        20017,
+        19640,
+        19034,
+        21358,
+        20505,
+        23092,
+        23614,
+        24649,
+        22150,
+        21354,
+        20912
+      ],
+      "last12": 256476,
+      "prev12": 240902,
+      "change_pct": 6.5,
+      "direction": "worsening",
+      "boroughs": {
+        "Barking and Dagenham": {
+          "last12": 7648,
+          "prev12": 7281,
+          "change_pct": 5.0
+        },
+        "Barnet": {
+          "last12": 8544,
+          "prev12": 7653,
+          "change_pct": 11.6
+        },
+        "Bexley": {
+          "last12": 5676,
+          "prev12": 5247,
+          "change_pct": 8.2
+        },
+        "Brent": {
+          "last12": 10539,
+          "prev12": 9659,
+          "change_pct": 9.1
+        },
+        "Bromley": {
+          "last12": 7069,
+          "prev12": 6690,
+          "change_pct": 5.7
+        },
+        "Camden": {
+          "last12": 7994,
+          "prev12": 7354,
+          "change_pct": 8.7
+        },
+        "Croydon": {
+          "last12": 11623,
+          "prev12": 11294,
+          "change_pct": 2.9
+        },
+        "Ealing": {
+          "last12": 10506,
+          "prev12": 10209,
+          "change_pct": 2.9
+        },
+        "Enfield": {
+          "last12": 9159,
+          "prev12": 8348,
+          "change_pct": 9.7
+        },
+        "Greenwich": {
+          "last12": 9525,
+          "prev12": 9024,
+          "change_pct": 5.6
+        },
+        "Hackney": {
+          "last12": 8193,
+          "prev12": 8031,
+          "change_pct": 2.0
+        },
+        "Hammersmith and Fulham": {
+          "last12": 5797,
+          "prev12": 5943,
+          "change_pct": -2.5
+        },
+        "Haringey": {
+          "last12": 8276,
+          "prev12": 7585,
+          "change_pct": 9.1
+        },
+        "Harrow": {
+          "last12": 5440,
+          "prev12": 4989,
+          "change_pct": 9.0
+        },
+        "Havering": {
+          "last12": 6613,
+          "prev12": 6065,
+          "change_pct": 9.0
+        },
+        "Hillingdon": {
+          "last12": 9079,
+          "prev12": 8739,
+          "change_pct": 3.9
+        },
+        "Hounslow": {
+          "last12": 9266,
+          "prev12": 8624,
+          "change_pct": 7.4
+        },
+        "Islington": {
+          "last12": 7663,
+          "prev12": 7103,
+          "change_pct": 7.9
+        },
+        "Kensington and Chelsea": {
+          "last12": 4490,
+          "prev12": 4657,
+          "change_pct": -3.6
+        },
+        "Kingston upon Thames": {
+          "last12": 3878,
+          "prev12": 3420,
+          "change_pct": 13.4
+        },
+        "Lambeth": {
+          "last12": 10030,
+          "prev12": 9387,
+          "change_pct": 6.8
+        },
+        "Lewisham": {
+          "last12": 10407,
+          "prev12": 9412,
+          "change_pct": 10.6
+        },
+        "Merton": {
+          "last12": 4407,
+          "prev12": 4166,
+          "change_pct": 5.8
+        },
+        "Newham": {
+          "last12": 11371,
+          "prev12": 10278,
+          "change_pct": 10.6
+        },
+        "Redbridge": {
+          "last12": 8951,
+          "prev12": 8083,
+          "change_pct": 10.7
+        },
+        "Richmond upon Thames": {
+          "last12": 3220,
+          "prev12": 2959,
+          "change_pct": 8.8
+        },
+        "Southwark": {
+          "last12": 9436,
+          "prev12": 8974,
+          "change_pct": 5.1
+        },
+        "Sutton": {
+          "last12": 4964,
+          "prev12": 4630,
+          "change_pct": 7.2
+        },
+        "Tower Hamlets": {
+          "last12": 10925,
+          "prev12": 10271,
+          "change_pct": 6.4
+        },
+        "Waltham Forest": {
+          "last12": 6719,
+          "prev12": 6276,
+          "change_pct": 7.1
+        },
+        "Wandsworth": {
+          "last12": 7756,
+          "prev12": 7280,
+          "change_pct": 6.5
+        },
+        "Westminster": {
+          "last12": 11312,
+          "prev12": 11271,
+          "change_pct": 0.4
+        }
+      }
+    },
+    {
+      "id": "violence_injury",
+      "label": "Violence with injury",
+      "lower_is_better": true,
+      "matched_categories": [
+        "VIOLENCE AGAINST THE PERSON / VIOLENCE WITH INJURY"
+      ],
+      "series": [
+        5149,
+        5219,
+        4895,
+        4377,
+        5414,
+        5301,
+        5825,
+        5969,
+        6198,
+        5495,
+        5098,
+        5208,
+        5122,
+        5154,
+        4919,
+        4791,
+        5444,
+        5364,
+        6086,
+        6093,
+        6452,
+        5719,
+        5410,
+        4952
+      ],
+      "last12": 65506,
+      "prev12": 64148,
+      "change_pct": 2.1,
+      "direction": "worsening",
+      "boroughs": {
+        "Barking and Dagenham": {
+          "last12": 1919,
+          "prev12": 1813,
+          "change_pct": 5.8
+        },
+        "Barnet": {
+          "last12": 1845,
+          "prev12": 1803,
+          "change_pct": 2.3
+        },
+        "Bexley": {
+          "last12": 1555,
+          "prev12": 1467,
+          "change_pct": 6.0
+        },
+        "Brent": {
+          "last12": 2791,
+          "prev12": 2632,
+          "change_pct": 6.0
+        },
+        "Bromley": {
+          "last12": 1840,
+          "prev12": 1757,
+          "change_pct": 4.7
+        },
+        "Camden": {
+          "last12": 2045,
+          "prev12": 1952,
+          "change_pct": 4.8
+        },
+        "Croydon": {
+          "last12": 2972,
+          "prev12": 3150,
+          "change_pct": -5.7
+        },
+        "Ealing": {
+          "last12": 2687,
+          "prev12": 2659,
+          "change_pct": 1.1
+        },
+        "Enfield": {
+          "last12": 2170,
+          "prev12": 2184,
+          "change_pct": -0.6
+        },
+        "Greenwich": {
+          "last12": 2729,
+          "prev12": 2592,
+          "change_pct": 5.3
+        },
+        "Hackney": {
+          "last12": 2147,
+          "prev12": 2211,
+          "change_pct": -2.9
+        },
+        "Hammersmith and Fulham": {
+          "last12": 1479,
+          "prev12": 1546,
+          "change_pct": -4.3
+        },
+        "Haringey": {
+          "last12": 2048,
+          "prev12": 1996,
+          "change_pct": 2.6
+        },
+        "Harrow": {
+          "last12": 1231,
+          "prev12": 1243,
+          "change_pct": -1.0
+        },
+        "Havering": {
+          "last12": 1725,
+          "prev12": 1627,
+          "change_pct": 6.0
+        },
+        "Hillingdon": {
+          "last12": 2273,
+          "prev12": 2156,
+          "change_pct": 5.4
+        },
+        "Hounslow": {
+          "last12": 2289,
+          "prev12": 2201,
+          "change_pct": 4.0
+        },
+        "Islington": {
+          "last12": 2039,
+          "prev12": 1926,
+          "change_pct": 5.9
+        },
+        "Kensington and Chelsea": {
+          "last12": 1108,
+          "prev12": 1169,
+          "change_pct": -5.2
+        },
+        "Kingston upon Thames": {
+          "last12": 1088,
+          "prev12": 923,
+          "change_pct": 17.9
+        },
+        "Lambeth": {
+          "last12": 2786,
+          "prev12": 2775,
+          "change_pct": 0.4
+        },
+        "Lewisham": {
+          "last12": 2845,
+          "prev12": 2579,
+          "change_pct": 10.3
+        },
+        "Merton": {
+          "last12": 1089,
+          "prev12": 1139,
+          "change_pct": -4.4
+        },
+        "Newham": {
+          "last12": 2815,
+          "prev12": 2712,
+          "change_pct": 3.8
+        },
+        "Redbridge": {
+          "last12": 2127,
+          "prev12": 2009,
+          "change_pct": 5.9
+        },
+        "Richmond upon Thames": {
+          "last12": 794,
+          "prev12": 751,
+          "change_pct": 5.7
+        },
+        "Southwark": {
+          "last12": 2616,
+          "prev12": 2567,
+          "change_pct": 1.9
+        },
+        "Sutton": {
+          "last12": 1252,
+          "prev12": 1253,
+          "change_pct": -0.1
+        },
+        "Tower Hamlets": {
+          "last12": 2612,
+          "prev12": 2601,
+          "change_pct": 0.4
+        },
+        "Waltham Forest": {
+          "last12": 1547,
+          "prev12": 1591,
+          "change_pct": -2.8
+        },
+        "Wandsworth": {
+          "last12": 1994,
+          "prev12": 2019,
+          "change_pct": -1.2
+        },
+        "Westminster": {
+          "last12": 3049,
+          "prev12": 3145,
+          "change_pct": -3.1
+        }
+      }
+    },
+    {
+      "id": "vehicle",
+      "label": "Vehicle offences",
+      "lower_is_better": true,
+      "matched_categories": [
+        "VEHICLE OFFENCES / AGGRAVATED VEHICLE TAKING",
+        "VEHICLE OFFENCES / INTERFERING WITH A MOTOR VEHICLE",
+        "VEHICLE OFFENCES / THEFT FROM A VEHICLE",
+        "VEHICLE OFFENCES / THEFT OR UNAUTH TAKING OF A MOTOR VEH"
+      ],
+      "series": [
+        8153,
+        7430,
+        7693,
+        7318,
+        7395,
+        6981,
+        7368,
+        7021,
+        7278,
+        7244,
+        7311,
+        7480,
+        7261,
+        6398,
+        6853,
+        6217,
+        6928,
+        7003,
+        6987,
+        6951,
+        7457,
+        7123,
+        7117,
+        7129
+      ],
+      "last12": 83424,
+      "prev12": 88672,
+      "change_pct": -5.9,
+      "direction": "improving",
+      "boroughs": {
+        "Barking and Dagenham": {
+          "last12": 2225,
+          "prev12": 2188,
+          "change_pct": 1.7
+        },
+        "Barnet": {
+          "last12": 3742,
+          "prev12": 4027,
+          "change_pct": -7.1
+        },
+        "Bexley": {
+          "last12": 1657,
+          "prev12": 1782,
+          "change_pct": -7.0
+        },
+        "Brent": {
+          "last12": 2939,
+          "prev12": 3086,
+          "change_pct": -4.8
+        },
+        "Bromley": {
+          "last12": 3350,
+          "prev12": 3531,
+          "change_pct": -5.1
+        },
+        "Camden": {
+          "last12": 2083,
+          "prev12": 2756,
+          "change_pct": -24.4
+        },
+        "Croydon": {
+          "last12": 3668,
+          "prev12": 3751,
+          "change_pct": -2.2
+        },
+        "Ealing": {
+          "last12": 4368,
+          "prev12": 4349,
+          "change_pct": 0.4
+        },
+        "Enfield": {
+          "last12": 3825,
+          "prev12": 3863,
+          "change_pct": -1.0
+        },
+        "Greenwich": {
+          "last12": 2705,
+          "prev12": 2597,
+          "change_pct": 4.2
+        },
+        "Hackney": {
+          "last12": 1816,
+          "prev12": 2230,
+          "change_pct": -18.6
+        },
+        "Hammersmith and Fulham": {
+          "last12": 1680,
+          "prev12": 1913,
+          "change_pct": -12.2
+        },
+        "Haringey": {
+          "last12": 2958,
+          "prev12": 3353,
+          "change_pct": -11.8
+        },
+        "Harrow": {
+          "last12": 1865,
+          "prev12": 1911,
+          "change_pct": -2.4
+        },
+        "Havering": {
+          "last12": 2276,
+          "prev12": 2237,
+          "change_pct": 1.7
+        },
+        "Hillingdon": {
+          "last12": 3467,
+          "prev12": 3641,
+          "change_pct": -4.8
+        },
+        "Hounslow": {
+          "last12": 2852,
+          "prev12": 3187,
+          "change_pct": -10.5
+        },
+        "Islington": {
+          "last12": 1775,
+          "prev12": 2316,
+          "change_pct": -23.4
+        },
+        "Kensington and Chelsea": {
+          "last12": 2032,
+          "prev12": 2707,
+          "change_pct": -24.9
+        },
+        "Kingston upon Thames": {
+          "last12": 987,
+          "prev12": 987,
+          "change_pct": 0.0
+        },
+        "Lambeth": {
+          "last12": 2798,
+          "prev12": 2698,
+          "change_pct": 3.7
+        },
+        "Lewisham": {
+          "last12": 2636,
+          "prev12": 2932,
+          "change_pct": -10.1
+        },
+        "Merton": {
+          "last12": 1426,
+          "prev12": 1323,
+          "change_pct": 7.8
+        },
+        "Newham": {
+          "last12": 4931,
+          "prev12": 4047,
+          "change_pct": 21.8
+        },
+        "Redbridge": {
+          "last12": 2770,
+          "prev12": 2978,
+          "change_pct": -7.0
+        },
+        "Richmond upon Thames": {
+          "last12": 1716,
+          "prev12": 1698,
+          "change_pct": 1.1
+        },
+        "Southwark": {
+          "last12": 2576,
+          "prev12": 2621,
+          "change_pct": -1.7
+        },
+        "Sutton": {
+          "last12": 1325,
+          "prev12": 1268,
+          "change_pct": 4.5
+        },
+        "Tower Hamlets": {
+          "last12": 2652,
+          "prev12": 2600,
+          "change_pct": 2.0
+        },
+        "Waltham Forest": {
+          "last12": 2560,
+          "prev12": 3006,
+          "change_pct": -14.8
+        },
+        "Wandsworth": {
+          "last12": 3086,
+          "prev12": 3060,
+          "change_pct": 0.8
+        },
+        "Westminster": {
+          "last12": 2678,
+          "prev12": 4029,
+          "change_pct": -33.5
+        }
+      }
+    }
+  ]
+}
