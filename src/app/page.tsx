@@ -1,47 +1,29 @@
+import {
+  scorecard,
+  attention,
+  sentimentTopics,
+  headlines,
+  goodNews,
+} from "@/data/sample";
+
 // Working title only. The public brand name is still to be decided.
 const SITE_NAME = "London Index";
 
-type Tone = "good" | "bad";
+function formatScore(score: number) {
+  return (score > 0 ? "+" : "−") + Math.abs(score).toFixed(2);
+}
 
-const scorecard: { label: string; value: string; note: string; tone: Tone }[] = [
-  { label: "Street robbery", value: "−4%", note: "vs last year", tone: "good" },
-  { label: "Phone theft", value: "+9%", note: "vs last year", tone: "bad" },
-  { label: "Average rent", value: "+6%", note: "vs last year", tone: "bad" },
-  { label: "New homes started", value: "41%", note: "of annual target", tone: "bad" },
-  { label: "Tube reliability", value: "94%", note: "services on time", tone: "good" },
-  { label: "Air quality (NO₂)", value: "−8%", note: "vs last year", tone: "good" },
-  { label: "Employment", value: "76%", note: "of working-age adults", tone: "good" },
-  { label: "A&E 4-hour waits", value: "71%", note: "seen within target", tone: "bad" },
-];
+function sentimentLabel(score: number) {
+  if (score <= -0.15) return "Negative";
+  if (score >= 0.15) return "Positive";
+  return "Neutral";
+}
 
-const topics: { name: string; score: number; check: string }[] = [
-  { name: "Safety and policing", score: 92, check: "Robbery down, phone theft up" },
-  { name: "Housing and rents", score: 88, check: "Rents up, new homes behind target" },
-  { name: "Cost of living", score: 81, check: "Prices still rising faster than wages" },
-  { name: "Transport", score: 74, check: "Reliability steady, fares up" },
-  { name: "Health and the NHS", score: 66, check: "A&E waits above target" },
-  { name: "Air and environment", score: 52, check: "Nitrogen dioxide falling" },
-  { name: "Jobs and AI", score: 47, check: "Tech hiring up on last year" },
-  { name: "Business and high streets", score: 39, check: "Openings and closures roughly level" },
-];
-
-const goodNews: { tag: string; title: string; why: string }[] = [
-  {
-    tag: "Safety",
-    title: "Sample headline: a borough reports a fall in street theft",
-    why: "Placeholder text. Real items will link to a dated source and a measurable outcome.",
-  },
-  {
-    tag: "Transport",
-    title: "Sample headline: a major line upgrade is completed",
-    why: "Placeholder text. Each item will say why it matters for Londoners.",
-  },
-  {
-    tag: "AI and tech",
-    title: "Sample headline: a London lab announces new funding",
-    why: "Placeholder text. Tech and AI progress will be shown alongside the problem data.",
-  },
-];
+function labelColour(score: number) {
+  if (score <= -0.15) return "text-redbright";
+  if (score >= 0.15) return "text-[#8fb0ff]";
+  return "text-muted";
+}
 
 function UnionJack({ id, className }: { id: string; className?: string }) {
   return (
@@ -87,7 +69,28 @@ function SampleTag() {
   return <span className="sample-tag">Sample</span>;
 }
 
+function SentimentBar({ score }: { score: number }) {
+  const half = Math.abs(score) * 50;
+  const negative = score < 0;
+  return (
+    <div className="relative h-3 rounded-full bg-silver/10" aria-hidden="true">
+      <div className="absolute inset-y-0 left-1/2 w-px bg-silver/40" />
+      <div
+        className="absolute inset-y-0 rounded-full"
+        style={{
+          width: half + "%",
+          left: negative ? 50 - half + "%" : "50%",
+          background: negative ? "var(--red-bright)" : "#5b86ff",
+        }}
+      />
+    </div>
+  );
+}
+
 export default function Home() {
+  const headlinesAnalysed = sentimentTopics.reduce((sum, t) => sum + t.headlines, 0);
+  const mostNegative = sentimentTopics.reduce((a, b) => (b.score < a.score ? b : a));
+
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
@@ -100,9 +103,11 @@ export default function Home() {
             {SITE_NAME}
           </span>
         </a>
-        <nav className="flex gap-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
           <a href="#scorecard" className="hover:text-paper">Scorecard</a>
           <a href="#talking" className="hover:text-paper">Talking about</a>
+          <a href="#sentiment" className="hover:text-paper">Sentiment</a>
+          <a href="#headlines" className="hover:text-paper">Headlines</a>
           <a href="#good-news" className="hover:text-paper">Good news</a>
         </nav>
       </header>
@@ -116,15 +121,16 @@ export default function Home() {
               <span className="text-redbright">really doing?</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
-              The issues Londoners care about most, ranked by attention and shown
-              next to the official figures. Every number will link to its source.
+              An independent analysis of the news and public conversation in
+              London. It shows which topics worry people most, next to the
+              official figures. Every number will link to its source.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#scorecard" className="btn-glow">
                 Explore the scorecard <span aria-hidden="true">→</span>
               </a>
-              <a href="#talking" className="btn-ghost">
-                What London is talking about
+              <a href="#headlines" className="btn-ghost">
+                Latest headlines
               </a>
             </div>
           </div>
@@ -138,19 +144,48 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="grid grid-cols-3 gap-4 pb-12">
-          {["Safety", "Housing", "Transport"].map((p) => (
-            <div key={p} className="pillar">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-                Tracked
+        <section id="overview" className="py-10">
+          <SectionLabel number="01" text="Overview" />
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="card p-6">
+              <div className="flex items-start justify-between">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                  Headlines analysed
+                </p>
+                <SampleTag />
+              </div>
+              <p className="font-display mt-4 text-5xl">
+                {headlinesAnalysed.toLocaleString("en-GB")}
               </p>
-              <p className="mt-2 text-lg md:text-2xl">{p}</p>
             </div>
-          ))}
+            <div className="card p-6">
+              <div className="flex items-start justify-between">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                  Topics tracked
+                </p>
+                <SampleTag />
+              </div>
+              <p className="font-display mt-4 text-5xl">{sentimentTopics.length}</p>
+            </div>
+            <div className="card p-6">
+              <div className="flex items-start justify-between">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                  Most negative topic
+                </p>
+                <SampleTag />
+              </div>
+              <p className="font-display mt-4 text-3xl text-redbright">
+                {mostNegative.name}
+              </p>
+              <p className="mt-2 font-mono text-sm text-muted">
+                {formatScore(mostNegative.score)}
+              </p>
+            </div>
+          </div>
         </section>
 
         <section id="scorecard" className="py-14">
-          <SectionLabel number="01" text="The scorecard" />
+          <SectionLabel number="02" text="The scorecard" />
           <div className="mt-8 mb-8 flex items-end justify-between">
             <h2 className="font-display text-4xl md:text-5xl">The London scorecard</h2>
             <SampleTag />
@@ -176,13 +211,13 @@ export default function Home() {
         </section>
 
         <section id="talking" className="py-14">
-          <SectionLabel number="02" text="What London is talking about" />
+          <SectionLabel number="03" text="What London is talking about" />
           <div className="mt-8 mb-8 flex items-end justify-between">
             <h2 className="font-display text-4xl md:text-5xl">What London is talking about</h2>
             <SampleTag />
           </div>
           <div className="card divide-y divide-silver/10">
-            {topics.map((t, i) => (
+            {attention.map((t, i) => (
               <div
                 key={t.name}
                 className="grid items-center gap-4 p-5 md:grid-cols-[3rem_1fr_1fr_16rem]"
@@ -203,8 +238,65 @@ export default function Home() {
           </p>
         </section>
 
+        <section id="sentiment" className="py-14">
+          <SectionLabel number="04" text="Sentiment" />
+          <div className="mt-8 mb-4 flex items-end justify-between">
+            <h2 className="font-display text-4xl md:text-5xl">Average sentiment by topic</h2>
+            <SampleTag />
+          </div>
+          <p className="mb-8 max-w-3xl text-muted">
+            Scores run from −1 (very negative) to +1 (very positive). They come
+            from news headlines, so they show how the media talks about each
+            topic, not what Londoners feel.
+          </p>
+          <div className="card divide-y divide-silver/10">
+            {sentimentTopics.map((t) => (
+              <div
+                key={t.name}
+                className="grid items-center gap-3 p-5 md:grid-cols-[14rem_1fr_5rem_7rem]"
+              >
+                <span className="text-lg">{t.name}</span>
+                <SentimentBar score={t.score} />
+                <span className="font-mono text-sm text-muted md:text-right">
+                  {formatScore(t.score)}
+                </span>
+                <span className="font-mono text-xs text-muted md:text-right">
+                  {t.headlines} headlines
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="headlines" className="py-14">
+          <SectionLabel number="05" text="News feed" />
+          <div className="mt-8 mb-8 flex items-end justify-between">
+            <h2 className="font-display text-4xl md:text-5xl">Latest headlines</h2>
+            <SampleTag />
+          </div>
+          <div className="card divide-y divide-silver/10">
+            {headlines.map((h) => (
+              <article
+                key={h.title}
+                className="grid gap-2 p-5 md:grid-cols-[1fr_9rem] md:items-center"
+              >
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-redbright">
+                    {h.topic}
+                  </p>
+                  <h3 className="mt-2 text-lg leading-snug">{h.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{h.source}</p>
+                </div>
+                <p className={"font-mono text-sm md:text-right " + labelColour(h.score)}>
+                  {sentimentLabel(h.score)} · {formatScore(h.score)}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="good-news" className="py-14">
-          <SectionLabel number="03" text="Good news and progress" />
+          <SectionLabel number="06" text="Good news and progress" />
           <div className="mt-8 mb-8 flex items-end justify-between">
             <h2 className="font-display text-4xl md:text-5xl">Good news and progress</h2>
             <SampleTag />
