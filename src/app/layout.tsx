@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const display = Instrument_Serif({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-instrument",
-});
 
 const body = Geist({
   subsets: ["latin"],
@@ -31,9 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-GB">
-      <body
-        className={`${display.variable} ${body.variable} ${data.variable} antialiased`}
-      >
+      <body className={`${body.variable} ${data.variable} antialiased`}>
         {children}
       </body>
     </html>

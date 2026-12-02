@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #050b1f;
+  --ink: #04081a;
   --surface: #0b1633;
   --navy: #012169;
   --navy-bright: #1b3a9c;
   --red: #c8102e;
+  --red-bright: #ff4560;
   --silver: #c9d1e3;
   --paper: #f5f7ff;
   --muted: #9aa6c7;
@@ -16,10 +17,11 @@
   --color-surface: var(--surface);
   --color-navy: var(--navy);
   --color-flagred: var(--red);
+  --color-redbright: var(--red-bright);
   --color-silver: var(--silver);
   --color-paper: var(--paper);
   --color-muted: var(--muted);
-  --font-display: var(--font-instrument);
+  --font-display: var(--font-geist-body);
   --font-sans: var(--font-geist-body);
   --font-mono: var(--font-geist-data);
 }
@@ -31,28 +33,157 @@ html {
 body {
   color: var(--paper);
   font-family: var(--font-geist-body), system-ui, sans-serif;
+  overflow-x: hidden;
   background:
-    radial-gradient(900px 500px at 15% -10%, rgba(1, 33, 105, 0.55), transparent 60%),
-    radial-gradient(700px 400px at 90% 0%, rgba(200, 16, 46, 0.18), transparent 60%),
+    radial-gradient(900px 520px at 12% -8%, rgba(1, 33, 105, 0.6), transparent 60%),
+    radial-gradient(700px 420px at 95% 5%, rgba(200, 16, 46, 0.2), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(27, 58, 156, 0.25), transparent 60%),
     var(--ink);
 }
 
-.flag-strip {
-  height: 4px;
-  background: linear-gradient(90deg, var(--navy) 0 33.33%, #ffffff 33.33% 66.66%, var(--red) 66.66% 100%);
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 
-.logo-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  border: 1px solid rgba(201, 209, 227, 0.5);
+/* Buttons and badges in the glowing outline style */
+.btn-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 26px;
+  border: 2px solid var(--red-bright);
+  border-radius: 14px;
+  color: var(--red-bright);
+  font-size: 18px;
+  box-shadow: 0 0 26px rgba(200, 16, 46, 0.4), inset 0 0 14px rgba(200, 16, 46, 0.18);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 40px rgba(255, 69, 96, 0.6), inset 0 0 18px rgba(200, 16, 46, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 26px;
+  border: 2px solid rgba(201, 209, 227, 0.35);
+  border-radius: 14px;
+  color: var(--paper);
+  font-size: 18px;
+  transition: border-color 0.25s ease;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(201, 209, 227, 0.75);
+}
+
+.badge-glow {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 1px solid var(--red-bright);
+  color: var(--red-bright);
+  font-family: var(--font-geist-data), monospace;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  box-shadow: 0 0 22px rgba(200, 16, 46, 0.35), inset 0 0 12px rgba(200, 16, 46, 0.15);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-geist-data), monospace;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+
+.section-label::before,
+.section-label::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 69, 96, 0.6), transparent);
+}
+
+.pillar {
+  border-left: 1px solid rgba(255, 69, 96, 0.55);
+  padding: 8px 0 8px 18px;
+}
+
+/* The big glowing Union Jack */
+.flag-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  padding: 56px 0;
+  overflow: hidden;
+}
+
+.flag-card {
+  position: relative;
+  width: min(84%, 520px);
+  aspect-ratio: 2 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 209, 227, 0.45);
+  box-shadow: 0 0 40px rgba(200, 16, 46, 0.35), 0 0 100px rgba(27, 58, 156, 0.55);
+  transform: perspective(1000px) rotateY(-16deg) rotateX(7deg);
+  animation: float 9s ease-in-out infinite;
+}
+
+.flag-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
   background:
-    linear-gradient(var(--red), var(--red)) center / 100% 4px no-repeat,
-    linear-gradient(var(--red), var(--red)) center / 4px 100% no-repeat,
-    var(--navy);
+    radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1.3px) 0 0 / 7px 7px,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 45%);
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateY(-16deg) rotateX(7deg) translateY(0);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(-10deg) rotateX(4deg) translateY(-12px);
+  }
+}
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(201, 209, 227, 0.28);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-a {
+  width: 118%;
+  height: 44%;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  box-shadow: 0 0 18px rgba(200, 16, 46, 0.25);
+}
+
+.orbit-b {
+  width: 96%;
+  height: 72%;
+  transform: translate(-50%, -50%) rotate(24deg);
+  border-color: rgba(27, 58, 156, 0.6);
+}
+
+/* Cards and bars */
 .card {
   background: rgba(11, 22, 51, 0.7);
   border: 1px solid rgba(201, 209, 227, 0.14);
@@ -62,7 +193,7 @@ body {
 }
 
 .card:hover {
-  border-color: rgba(200, 16, 46, 0.55);
+  border-color: rgba(255, 69, 96, 0.55);
   transform: translateY(-2px);
 }
 
@@ -76,7 +207,7 @@ body {
 .bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--navy-bright), var(--red));
+  background: linear-gradient(90deg, var(--navy-bright), var(--red-bright));
 }
 
 .sample-tag {
@@ -106,10 +237,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise {
+  .rise,
+  .flag-card {
     animation: none;
   }
-  .card {
+  .card,
+  .btn-glow {
     transition: none;
   }
 }
